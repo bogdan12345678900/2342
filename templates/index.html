@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load static %}
+{% block search %}<input id="search" type="search" placeholder="Поиск треков и исполнителей…" autocomplete="off">{% endblock %}
+{% block content %}
+<main class="wrap">
+  <div class="tabs">
+    <button class="tab active" data-view="discover">Обзор</button>
+    <button class="tab" data-view="favorites">♥ Избранное</button>
+  </div>
+  <div id="chips" class="chips"></div>
+  <h2 id="heading">Популярное за неделю</h2>
+  <div id="msg" class="msg" hidden></div>
+  <div id="grid" class="grid"></div>
+  <button id="more" class="btn more" hidden>Показать ещё</button>
+</main>
+
+<footer class="player">
+  <div class="now">
+    <img id="p-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    <div><b id="p-title">Выберите трек</b><small id="p-artist"></small></div>
+    <button id="p-fav" class="icon" title="В избранное">♡</button>
+  </div>
+  <div class="ctl">
+    <div class="btns">
+      <button id="shuffle" class="icon" title="Перемешать">⤮</button>
+      <button id="prev" class="icon" title="Назад">⏮</button>
+      <button id="play" class="icon big" title="Пуск / пауза (пробел)">▶</button>
+      <button id="next" class="icon" title="Вперёд">⏭</button>
+      <button id="repeat" class="icon" title="Повтор трека">⟳</button>
+    </div>
+    <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="0.1"><span id="dur">0:00</span></div>
+  </div>
+  <div class="vol">🔊<input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+</footer>
+<script src="{% static 'js/app.js' %}"></script>
+{% endblock %}

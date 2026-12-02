@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Musicbox{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="{% url 'index' %}">♪ Musicbox</a>
+  {% block search %}{% endblock %}
+  <nav class="user">
+    {% if user.is_authenticated %}
+      <span>{{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Выйти</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a>
+      <a class="btn" href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+  </nav>
+</header>
+{% block content %}{% endblock %}
+</body>
+</html>
